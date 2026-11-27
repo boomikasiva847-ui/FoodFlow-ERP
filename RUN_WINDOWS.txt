@@ -1,0 +1,51 @@
+FOODFLOW ERP — QUICK START (WINDOWS)
+
+RECOMMENDED: DOCKER DESKTOP
+1. Install and start Docker Desktop.
+2. Extract this project ZIP.
+3. Open PowerShell in the extracted food-manufacturing-erp folder.
+4. Copy .env.example to .env. You can keep defaults for a local-only demo; change DB_PASSWORD before sharing the project.
+5. Run:
+     docker compose up --build
+6. Open:
+     Frontend:   http://localhost:5173
+     API health: http://localhost:8080/api/health
+7. Stop: Ctrl+C or `docker compose down`.
+8. Reset all seed/demo data: `docker compose down -v`, then `docker compose up --build`.
+
+DEMO LOGINS
+Admin:      admin / admin123
+Salesman A: sales / sales123
+Salesman B: sales2 / sales123
+Production: production / prod123
+Auditor:    auditor / audit123
+Owner:      owner / owner123
+
+RUN WITHOUT DOCKER
+Requirements: Java 21, Maven 3.9+, Node.js 20+, PostgreSQL 15+.
+1. Create PostgreSQL database `foodflow_erp`.
+2. PowerShell terminal A:
+     cd backend
+     $env:DB_USERNAME="postgres"
+     $env:DB_PASSWORD="YOUR_POSTGRES_PASSWORD"
+     $env:DB_URL="jdbc:postgresql://localhost:5432/foodflow_erp"
+     mvn spring-boot:run
+3. PowerShell terminal B:
+     cd frontend
+     npm install
+     npm run dev
+4. Open http://localhost:5173. The Vite proxy forwards /api to localhost:8080.
+
+RUN THE MANDATORY BENCHMARK
+Use a fresh seeded database. For a clean Docker reset:
+     docker compose down -v
+     docker compose up --build -d
+Wait for http://localhost:8080/api/health to return UP, then in a new PowerShell window:
+     .\scripts\run-benchmark.ps1
+This posts real purchase, production, order, invoice, dispatch and payment records. Do not rerun without resetting the database volume.
+
+PHONE / LAN ACCESS
+Use http://<YOUR-PC-LAN-IP>:5173 on the phone. Set PUBLIC_BASE_URL=http://<YOUR-PC-LAN-IP>:8080 in .env for shareable invoice links. Both devices must be on the same network; allow ports 5173 and 8080 through Windows Firewall.
+
+IMPORTANT
+Use only synthetic demo data. The seeded GSTIN/HSN details and e-invoice/e-way-bill/Tally formats are illustrative. Read README.md and docs/REQUIREMENTS-CHECKLIST.md before submission. The demo is not statutory accounting software or a production-secure internet deployment.

@@ -1,0 +1,49 @@
+{
+  "info": {
+    "_postman_id": "6b3e4a12-ec2a-49a1-9d53-3b7d27f4a101",
+    "name": "FoodFlow ERP - Internship API",
+    "description": "FoodFlow ERP API collection. Change the collection variables username/password to test the required roles. Reset the database before repeating the benchmark flow.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      { "key": "username", "value": "{{username}}", "type": "string" },
+      { "key": "password", "value": "{{password}}", "type": "string" }
+    ]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "username", "value": "admin" },
+    { "key": "password", "value": "admin123" },
+    { "key": "orderId", "value": "1" },
+    { "key": "invoiceId", "value": "1" }
+  ],
+  "item": [
+    { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/health", "auth": { "type": "noauth" } } },
+    { "name": "Current user", "request": { "method": "GET", "url": "{{baseUrl}}/me" } },
+    { "name": "Dashboard", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard" } },
+    { "name": "Stock summary", "request": { "method": "GET", "url": "{{baseUrl}}/stock" } },
+    { "name": "Stock ledger", "request": { "method": "GET", "url": "{{baseUrl}}/ledger" } },
+    { "name": "Active BOM", "request": { "method": "GET", "url": "{{baseUrl}}/bom" } },
+    { "name": "Suppliers", "request": { "method": "GET", "url": "{{baseUrl}}/suppliers" } },
+    {
+      "name": "Submit sample salesman order",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"idempotencyKey\": \"{{$guid}}\",\n  \"customerId\": 1,\n  \"notes\": \"Postman test order\",\n  \"lines\": [{ \"itemId\": 6, \"quantity\": 10, \"discountPercent\": 0 }]\n}" },
+        "url": "{{baseUrl}}/orders"
+      }
+    },
+    { "name": "Approve order", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/orders/{{orderId}}/approve" } },
+    { "name": "Create invoice", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/orders/{{orderId}}/invoice" } },
+    { "name": "Dispatch order", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/orders/{{orderId}}/dispatch" } },
+    { "name": "Invoice PDF", "request": { "method": "GET", "url": "{{baseUrl}}/invoices/{{invoiceId}}/pdf" } },
+    { "name": "Receivables and ageing", "request": { "method": "GET", "url": "{{baseUrl}}/receivables" } },
+    { "name": "GST outward supply report", "request": { "method": "GET", "url": "{{baseUrl}}/reports/gst/xlsx" } },
+    { "name": "Purchase line report CSV", "request": { "method": "GET", "url": "{{baseUrl}}/reports/purchase-lines/csv" } },
+    { "name": "Tally-compatible XML sample", "request": { "method": "GET", "url": "{{baseUrl}}/reports/tally/xml" } },
+    { "name": "Audit history", "request": { "method": "GET", "url": "{{baseUrl}}/reports/audit" } }
+  ]
+}

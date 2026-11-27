@@ -1,0 +1,10 @@
+import React from 'react';
+export function Panel({ title, subtitle, actions, children }) { return <section className="panel"><div className="panel-heading"><div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>{actions}</div>{children}</section>; }
+export function Table({ columns, rows, empty = 'No records found.' }) { return <div className="table-scroll"><table><thead><tr>{columns.map((c,i)=><th key={i}>{c}</th>)}</tr></thead><tbody>{rows?.length ? rows.map((r,i)=><tr key={i}>{r.map((v,j)=><td key={j}>{v ?? '—'}</td>)}</tr>) : <tr><td colSpan={columns.length} className="empty">{empty}</td></tr>}</tbody></table></div>; }
+export function Field({ label, value, onChange, type='text', placeholder='', required=false, step, min, options, disabled=false }) { return <label className="field"><span>{label}</span>{options ? <select value={value} disabled={disabled} onChange={e=>onChange(e.target.value)}>{options.map(o=>typeof o==='string'?<option key={o} value={o}>{o}</option>:<option key={o.value} value={o.value}>{o.label}</option>)}</select> : <input type={type} value={value ?? ''} required={required} disabled={disabled} placeholder={placeholder} step={step} min={min} onChange={e=>onChange(type==='number'?e.target.value:e.target.value)}/>}</label>; }
+export function Button({ children, onClick, variant='primary', disabled=false, type='button' }) { return <button type={type} className={`btn ${variant}`} disabled={disabled} onClick={onClick}>{children}</button>; }
+export function EmptyState({ text='Choose a module from the sidebar.' }) { return <div className="empty-state">{text}</div>; }
+export function Status({ value }) { const s=String(value||'').toLowerCase().replaceAll('_','-'); return <span className={`status status-${s}`}>{value}</span>; }
+export function FormGrid({ children }) { return <div className="form-grid">{children}</div>; }
+export function Notice({ children, kind='info' }) { return <div className={`notice ${kind}`}>{children}</div>; }
+export function currency(v) { return `₹${Number(v||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}`; }

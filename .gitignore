@@ -1,0 +1,38 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE settings
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Java build files
+backend/target/
+
+# Node.js files
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Database files and backups
+*.dump
+*.backup
+*.sqlite
+*.db
+
+# Private keys
+*.pem
+*.key
+
+# Archives
+*.zip
